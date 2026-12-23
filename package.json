@@ -1,0 +1,15 @@
+{
+  "name": "@harrisalexandre/devspell-core",
+  "version": "0.1.0",
+  "description": "Framework-free JavaScript utilities for browser-based 2D games",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "exports": {
+    "./random": "./src/random.js",
+    "./pathfinding": "./src/pathfinding.js",
+    "./geometry": "./src/geometry.js",
+    "./input": "./src/input.js"
+  }
+}
