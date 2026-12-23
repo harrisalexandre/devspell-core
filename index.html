@@ -1,34 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DevSpell Core — framework-free JavaScript utilities for browser-based 2D games.">
-  <title>DevSpell Core</title>
-  <style>
-    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#101318;color:#e8edf2}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px}
-    main{max-width:760px;width:100%;border:1px solid #303844;border-radius:18px;padding:clamp(28px,6vw,56px);background:#171d25}
-    .tag{color:#8bc5a1;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
-    h1{font-size:clamp(2.4rem,8vw,4.5rem);line-height:1;margin:18px 0}
-    p{color:#b8c2ce;line-height:1.7}.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0}
-    .module{padding:16px;border:1px solid #303844;border-radius:12px}.module b{display:block;margin-bottom:6px}
-    a{color:#9bd6b0;text-decoration:none}a:hover{text-decoration:underline}.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="DevSpell Core — ferramentas open source para criar mundos, sistemas e jogos em JavaScript.">
+<title>DevSpell Core — Arcane Systems</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#0b0d12;--panel:#11151d;--panel2:#171d27;--line:#29313e;--text:#e9e6dc;--muted:#9299a7;--gold:#d5a85e;--cyan:#78c7c2;--violet:#9a8bd4;--mono:'DM Mono',monospace;--display:'Chakra Petch',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter, sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(120,199,194,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,199,194,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}.top{height:76px;border-bottom:1px solid #202631;display:flex;align-items:center;position:relative;z-index:2;background:#0b0d12d9;backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font:700 18px var(--display);letter-spacing:.08em}.sigil{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);transform:rotate(45deg);border-radius:8px}.sigil span{transform:rotate(-45deg);font:600 17px var(--mono)}.brand small{display:block;color:var(--muted);font:10px var(--mono);letter-spacing:.2em;margin-top:2px}.navlinks{display:flex;gap:28px;color:#aeb4bf;font:12px var(--mono)}.navlinks a:hover{color:var(--gold)}
+.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;padding:78px 0 90px;position:relative}.eyebrow{font:11px var(--mono);letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--cyan)}h1{font:700 clamp(54px,7vw,88px)/.92 var(--display);letter-spacing:-.04em;margin:25px 0 22px;text-transform:uppercase}h1 em{font-style:normal;color:var(--gold);display:block}.intro{max-width:520px;color:#aab0bc;font-size:16px;line-height:1.8}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:34px}.btn{padding:14px 19px;border:1px solid var(--line);font:12px var(--mono);letter-spacing:.04em;display:inline-flex;align-items:center;gap:10px;transition:.2s}.btn.primary{background:var(--gold);border-color:var(--gold);color:#17130d;font-weight:600}.btn:hover{transform:translateY(-3px);border-color:var(--cyan)}.micro{margin-top:26px;color:#6f7785;font:10px var(--mono);letter-spacing:.12em}
+.art{height:440px;position:relative;display:grid;place-items:center}.orb{width:min(350px,75vw);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 50%,#d5a85e20 0 10%,#9a8bd41b 25%,transparent 67%);filter:drop-shadow(0 0 45px #8e75c326)}.ring{position:absolute;inset:8%;border:1px solid #d5a85e77;border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg)}.ring.r2{inset:0;border-color:#78c7c255;transform:rotateX(68deg) rotateZ(35deg)}.ring.r3{inset:19%;border-color:#9a8bd477;transform:rotateY(65deg) rotateZ(22deg)}.core{position:absolute;inset:29%;display:grid;place-items:center;background:radial-gradient(circle,#d5a85e2b,#11151d 68%);border:1px solid #d5a85e99;clip-path:polygon(50% 0,88% 22%,100% 68%,67% 100%,25% 91%,0 48%,17% 12%)}.core svg{width:65%;height:65%;filter:drop-shadow(0 0 12px #d5a85e66)}.float{position:absolute;background:#10151e;border:1px solid var(--line);padding:10px 13px;font:10px var(--mono);color:#c6cbd2;box-shadow:0 10px 35px #0008}.float b{color:var(--gold);font-weight:500}.f1{top:13%;right:0}.f2{bottom:13%;left:-2%}.f3{bottom:2%;right:8%;color:var(--cyan)}
+.section{padding:80px 0;border-top:1px solid #202631}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:30px}.kicker{color:var(--gold);font:10px var(--mono);letter-spacing:.18em}.section h2{font:600 clamp(30px,4vw,43px) var(--display);margin:10px 0 0;text-transform:uppercase}.section-head p{color:var(--muted);font-size:13px;max-width:390px;line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.module{padding:22px 18px 20px;background:linear-gradient(145deg,#171d27,#10141b);border:1px solid var(--line);min-height:190px;position:relative;overflow:hidden;transition:.2s}.module:hover{transform:translateY(-4px);border-color:#8e7951}.module:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #d5a85e22;transform:rotate(45deg);right:-48px;bottom:-48px}.num{font:10px var(--mono);color:#6f7886}.glyph{font:26px var(--display);color:var(--gold);margin:18px 0 12px}.module h3{font:600 18px var(--display);margin:0 0 8px}.module p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+.console{display:grid;grid-template-columns:.85fr 1.15fr;border:1px solid var(--line);background:#0e1219}.console-copy{padding:35px}.console-copy h2{font:600 32px var(--display);margin:12px 0}.console-copy p{color:var(--muted);font-size:13px;line-height:1.8}.terminal{background:#090c11;border-left:1px solid var(--line);padding:24px;font:12px/2 var(--mono);min-height:240px}.termbar{display:flex;gap:6px;border-bottom:1px solid #252c37;padding-bottom:14px;margin-bottom:15px}.dot{width:7px;height:7px;border-radius:50%;background:#4c5664}.termline{color:#9aa4b1}.prompt{color:var(--cyan)}.gold{color:var(--gold)}.terminal button{margin-top:14px;background:transparent;border:1px solid #536b70;color:var(--cyan);padding:9px 12px;font:11px var(--mono);cursor:pointer}.terminal button:hover{background:#78c7c211}
+.footer{border-top:1px solid #202631;padding:30px 0 42px;color:#727b89;font:10px var(--mono);letter-spacing:.08em;display:flex;justify-content:space-between;gap:20px}.footer a{color:#aeb4bf}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 0 55px;gap:15px}.art{height:340px;grid-row:1}.hero-copy{grid-row:2}.grid{grid-template-columns:repeat(2,1fr)}.console{grid-template-columns:1fr}.terminal{border-left:0;border-top:1px solid var(--line)}.section-head{display:block}.section-head p{margin-top:15px}.f1{right:4%}}
+@media(max-width:480px){.wrap{width:min(100% - 30px,1120px)}.navlinks{gap:13px;font-size:10px}.brand{font-size:15px}.hero{min-height:0}.art{height:290px}.grid{grid-template-columns:1fr 1fr;gap:8px}.module{padding:17px 13px;min-height:180px}.module h3{font-size:16px}.console-copy{padding:25px 20px}.footer{display:block;line-height:2.2}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="tag">Open-source toolkit</div>
-    <h1>DevSpell Core</h1>
-    <p>Small, framework-free JavaScript utilities for browser-based 2D games. Independent modules, no game-specific content, and no runtime dependencies.</p>
-    <section class="modules">
-      <div class="module"><b>Deterministic random</b><span>Seeded generation and weighted choices.</span></div>
-      <div class="module"><b>Pathfinding</b><span>A* grid navigation and line of sight.</span></div>
-      <div class="module"><b>Geometry</b><span>Math helpers and isometric projection.</span></div>
-      <div class="module"><b>Input</b><span>Pointer, touch, and keyboard state.</span></div>
-    </section>
-    <p>Built with modern JavaScript. Requires Node.js 20+ to run the test suite.</p>
-    <div class="links"><a href="https://github.com/harrisalexandre/devspell-core">Source on GitHub ↗</a><a href="https://github.com/harrisalexandre/devspell-core/blob/main/README.md">Documentation ↗</a></div>
-  </main>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#"><span class="sigil"><span>⌘</span></span><span>DEVSPELL<small>CORE / ARCANE SYSTEMS</small></span></a>
+<nav class="navlinks"><a href="#arsenal">ARSENAL</a><a href="#terminal">TERMINAL</a><a href="https://github.com/harrisalexandre/devspell-core">GITHUB ↗</a></nav>
+</div></header>
+<main>
+<section class="wrap hero">
+<div class="hero-copy">
+<div class="eyebrow">Open source toolkit · JavaScript</div>
+<h1>Forge your<br><em>own worlds.</em></h1>
+<p class="intro">Todo grande mundo começa com sistemas invisíveis. DevSpell Core reúne ferramentas essenciais para construir experiências 2D — do cálculo ao movimento, da lógica ao caminho.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/harrisalexandre/devspell-core">⌘ &nbsp; ACESSAR REPOSITÓRIO <span>↗</span></a><a class="btn" href="https://github.com/harrisalexandre/devspell-core/blob/main/README.md">LER DOCUMENTAÇÃO</a></div>
+<div class="micro">SEM FRAMEWORK · SEM DEPENDÊNCIAS · FEITO PARA JAVASCRIPT</div>
+</div>
+<div class="art" aria-label="Símbolo arcano tecnológico"><div class="orb"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"><svg viewBox="0 0 100 100" fill="none" stroke="#d5a85e" stroke-width="2"><path d="M50 8 83 27v42L50 91 17 69V27L50 8Z"/><path d="M50 22 70 34v27L50 78 30 61V34L50 22Z"/><path d="M50 8v14m33 5-13 7M83 69l-13-8M50 91V78M17 69l13-8M17 27l13 7"/><circle cx="50" cy="50" r="9"/><path d="M50 41V30m9 20h12M50 59v11m-9-11H29"/></svg></div></div><div class="float f1"><b>CORE.STATUS</b><br>ALL SYSTEMS READY</div><div class="float f2"><b>WORLD.SEED</b><br>0x7A3F · DETERMINISTIC</div><div class="float f3">✦ BUILD / EXPLORE / REPEAT</div></div>
+</section>
+<section class="section" id="arsenal"><div class="wrap">
+<div class="section-head"><div><div class="kicker">01 / THE ARSENAL</div><h2>Tools of creation</h2></div><p>Quatro disciplinas. Um conjunto enxuto de utilitários independentes para dar vida às suas ideias.</p></div>
+<div class="grid">
+<article class="module"><div class="num">SYSTEM 01</div><div class="glyph">⟁</div><h3>Entropy Engine</h3><p>Randomização determinística, seeds e escolhas ponderadas para mundos reproduzíveis.</p></article>
+<article class="module"><div class="num">SYSTEM 02</div><div class="glyph">⌖</div><h3>Pathfinding</h3><p>Navegação A* em grids, movimento diagonal e verificação de linha de visão.</p></article>
+<article class="module"><div class="num">SYSTEM 03</div><div class="glyph">◈</div><h3>Spatial Geometry</h3><p>Matemática vetorial, ângulos, interpolação e projeção isométrica.</p></article>
+<article class="module"><div class="num">SYSTEM 04</div><div class="glyph">⌨</div><h3>Input Control</h3><p>Uma camada simples para teclado, mouse, pointer e toque no navegador.</p></article>
+</div>
+</div></section>
+<section class="section" id="terminal"><div class="wrap"><div class="console">
+<div class="console-copy"><div class="kicker">02 / FIELD TERMINAL</div><h2>Ready to cast?</h2><p>Sem magia escondida. Código direto, módulos pequenos e liberdade para combinar as peças do seu jeito.</p><a class="btn" href="https://github.com/harrisalexandre/devspell-core/blob/main/README.md">EXPLORAR OS MÓDULOS ↗</a></div>
+<div class="terminal"><div class="termbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="termline"><span class="prompt">devspell@core</span>:~$ npm install</div><div class="termline">Resolving modules<span class="gold"> ........ done</span></div><div class="termline">Loading arcane systems<span class="gold"> .... done</span></div><div class="termline">No runtime dependencies found.</div><div class="termline"><span class="prompt">devspell@core</span>:~$ npm test</div><div class="termline gold" id="terminal-output">Awaiting command...</div><button id="cast">▶ EXECUTE TEST SEQUENCE</button></div>
+</div></div></section>
+</main>
+<footer class="wrap footer"><span>DEVSPELL CORE · OPEN SOURCE · MIT LICENSE</span><span>BUILT FOR CREATORS &nbsp; // &nbsp; <a href="https://github.com/harrisalexandre/devspell-core">SOURCE CODE ↗</a></span></footer>
+<script>
+document.getElementById('cast').addEventListener('click',function(){const out=document.getElementById('terminal-output');out.textContent='Running core.test.js ...';this.disabled=true;setTimeout(()=>{out.textContent='✓ Systems stable. All tests passed.';this.textContent='✓ SEQUENCE COMPLETE';this.disabled=false;},650);});
+</script>
 </body>
 </html>
